@@ -1,0 +1,14 @@
+target/
+*.class
+*.jar
+*.war
+.env
+.idea/
+*.iml
+.vscode/
+.DS_Store
+*.log
+HELP.md
+.mvn/
+mvnw
+mvnw.cmd

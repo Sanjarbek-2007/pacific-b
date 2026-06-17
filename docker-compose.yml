@@ -1,0 +1,34 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: pacific-postgres
+    environment:
+      POSTGRES_DB: pacific
+      POSTGRES_USER: pacific
+      POSTGRES_PASSWORD: pacific
+    ports:
+      - "5432:5432"
+    volumes:
+      - pacific_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pacific -d pacific"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mongo:
+    image: mongo:7
+    container_name: pacific-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - pacific_mongo:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pacific_pg:
+  pacific_mongo:
